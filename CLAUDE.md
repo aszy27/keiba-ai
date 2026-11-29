@@ -40,6 +40,7 @@ netkeiba のオッズの API は、ログインしていない人の閲覧回数
   Syncthing（フォルダ `keiba-odds-snapshots`、研究室PC=送信のみ → いつものPC=受信のみ）で いつものPCの `data/v2/odds_snapshots/` に届く。
   **いつものPCでは `python -m scrape snapshot` を回さない**（タスク `keiba-odds-snapshot` は無効。回すと受信のみ側のローカルの変更になり同期が止まる）。
   Syncthing の画面で「ローカルの変更を元に戻す」を押さない。手順と確認は `station/README.md`「切り替えの日」。
+  いつものPCの Syncthing はタスク `keiba-syncthing`（スタートアップ時）が起動する（2026-11-29 に作成。それまでは自動起動が無く、11/13〜11/29 は届いていなかった）。
   それまでは いつものPCのタスク（`keiba-odds-snapshot` → `live/run_snapshot_hidden.vbs`）が取っていた。
   9/26〜27 は電源オフで取れず、取得開始は 2026-10-03。10/24（一部）・10/25・10/31・11/01 も電源オフで取れていない（`docs/rebuild_plan.md`「スナップショットが取れなかった開催日」）。
   2026-10-31 から同じ時点の3連複・3連単（全通り、JRA 公式）も `data/v2/odds_snapshots/exotic/` に貯める（組み合わせ券の前向き検証用）。
