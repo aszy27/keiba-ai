@@ -42,6 +42,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File <keiba-station>\trial_weeken
 
 ## 切り替えの日（Syncthing で2台をつなぐのはこの日）
 
+**済み（2026-11-13 金曜の夜）。** 試運転（11/7〜8）は いつものPCと各日 36R・同じ行数・status すべて jra・取得時刻の差は最大19秒
+（オッズの違いは取得した瞬間の差だけ）。手順 1〜9 を実施: いつものPCの `keiba-odds-snapshot` を無効 → 照合 SAME 18・READY →
+いつものPCに Syncthing v2.1.7（このPCと同じ実行ファイル）と `.stignore`（バイト単位で同一）→ 受信のみ・競合0・簡易バージョン管理（5版）→
+一時停止を解除して 18 ファイル同期済み・ローカルの変更0・競合コピー0。`keiba-station-snapshot` の操作は `<repo>\station\station_run.ps1` に変えて有効化
+（1回実行して exit=0）、`keiba-station-trial` は削除。最初の本番は 2026-11-14。
+いつものPCの Syncthing のログオン時の自動起動は、自分で設定する（未設定のあいだは いつものPCで起動したときに追いつく。データはこのPCに残る）。
+
 ### 同じ日付のファイルが両方にあるとどうなるか
 共通の履歴が無い同名ファイルの中身が違うと、Syncthing はどちらかを採り、もう片方を `*.sync-conflict-*.csv` として残すか、
 受信のみ側で「ローカルの変更あり」として同期が止まる。`predict.py` はフォルダの `*.csv` を全部読むので、

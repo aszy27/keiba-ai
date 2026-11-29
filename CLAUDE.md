@@ -31,12 +31,16 @@ netkeiba のオッズの API は、ログインしていない人の閲覧回数
   そろったら `docs/rebuild_plan.md`「3連複・3連単の検証の手順」「馬連・馬単の検証の手順」（どちらも事前登録済み）どおりに判定する。
   **3連複・3連単は 2026-10-26 に判定済み・どちらも合格**（比の方式・λ=0.75・期待値2.0以上、`experiments/exotic_judge.py`。ただし的中16〜19回で回収率の区間は広い）。
   **馬連は 2026-11-06 に最終テスト（2024〜2025年）で合格**（比の方式・λ=0.75・期待値1.5以上、対数尤度の差 +0.0287 [+0.0225, +0.0348]、
-  回収率 185.4% [110.4, 280.6]・的中61回、`result/v2/exotic_final_quinella.json`）。**馬単は 2026-11-06 に開発（2020〜2023年）だけ実行済み**: 比の方式・λ=0.75・期待値1.5以上を選んだ（`result/v2/exotic_dev_exacta.json`）。
-  最終テスト（2024〜2025年）は 2025年分の取得が終わってから（11/08 の見込み）。
+  回収率 185.4% [110.4, 280.6]・的中61回、`result/v2/exotic_final_quinella.json`）。**馬単は 2026-11-29 に最終テスト（2024〜2025年）で合格**（比の方式・λ=0.75・期待値1.5以上、対数尤度の差 +0.0312 [+0.0249, +0.0374]、
+  回収率 215.1% [112.8, 358.5]・的中55回、`result/v2/exotic_final_exacta.json`）。確定オッズの取り足しは 2026-11 下旬までに全部終わった。
   合格しても、すぐには賭けない。「組み合わせ券の前向き検証と掛け金の決め方」（発走前のオッズで1,000R、資金5万円・1レース5点まで）に合格してから賭ける。
 - **毎週の取り込みは自動**: タスクスケジューラ `keiba-weekly-ingest`（月曜20時、`live/run_weekly.ps1`、ログ `logs/weekly_YYYYMMDD.log`）が
   scrape weekly → prep.ingest（ERROR なら止める）→ prep.features → テスト → 前向き検証の集計 を行う。
-- スナップショットはタスクスケジューラ（`keiba-odds-snapshot` → `live/run_snapshot_hidden.vbs`）が毎日起動して貯める。**開催日はPCの電源を切らないこと**（スリープは可）。
+- **スナップショットは 2026-11-14 から研究室PCが取る**（2026-11-13 に切り替え。研究室PCのタスク `keiba-station-snapshot` → `station/station_run.ps1`）。
+  Syncthing（フォルダ `keiba-odds-snapshots`、研究室PC=送信のみ → いつものPC=受信のみ）で いつものPCの `data/v2/odds_snapshots/` に届く。
+  **いつものPCでは `python -m scrape snapshot` を回さない**（タスク `keiba-odds-snapshot` は無効。回すと受信のみ側のローカルの変更になり同期が止まる）。
+  Syncthing の画面で「ローカルの変更を元に戻す」を押さない。手順と確認は `station/README.md`「切り替えの日」。
+  それまでは いつものPCのタスク（`keiba-odds-snapshot` → `live/run_snapshot_hidden.vbs`）が取っていた。
   9/26〜27 は電源オフで取れず、取得開始は 2026-10-03。10/24（一部）・10/25・10/31・11/01 も電源オフで取れていない（`docs/rebuild_plan.md`「スナップショットが取れなかった開催日」）。
   2026-10-31 から同じ時点の3連複・3連単（全通り、JRA 公式）も `data/v2/odds_snapshots/exotic/` に貯める（組み合わせ券の前向き検証用）。
   2026-11-07 から馬連・馬単（`exotic/YYYYMMDD_{quinella,exacta}.csv`）も貯める（最終テストの前から、判定には使わずに貯めておく）。
